@@ -35,4 +35,12 @@ public class RoomService {
         // return the room code
         return code;
     }
+
+    public Room joinRoom(String code) {
+        return roomRepository
+                .findRoomByRoomCode(code)
+                .orElseThrow(()-> new RuntimeException("Room Not Found"));
+    }
+
+
 }
