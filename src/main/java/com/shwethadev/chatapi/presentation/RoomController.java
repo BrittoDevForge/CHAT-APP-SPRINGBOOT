@@ -36,10 +36,10 @@ public class RoomController {
             Room room = roomService.joinRoom(code);
             return ResponseEntity
                     .status(HttpStatus.OK)
-                    .body("joined to the room" + room.getName());
+                    .body("joined to the room " + room.getName());
         } catch (Exception e) {
             return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
+                    .status(HttpStatus.BAD_REQUEST)
                     .body(e.getMessage());
         }
     }
